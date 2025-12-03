@@ -3,13 +3,14 @@ package Testando.Testando.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import Testando.Testando.DTO.Pessoa;
-import Testando.Testando.Service.PessoaService;
+
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
+import Testando.Testando.DTO.Carro;
+import Testando.Testando.Service.*;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -19,14 +20,16 @@ import org.springframework.web.bind.annotation.RequestParam;
 @RequestMapping("/treino")
 public class Controller{
 
-    private final PessoaService pessoaService;
-    public Controller(PessoaService pessoaService) {
-        this.pessoaService = pessoaService;
+    private final CarroService carroService;
+    public Controller(CarroService carroService) {
+        this.carroService = carroService;
     }
-    @GetMapping("/obterPessoas")
-    public List<Pessoa> obterPessoas() {
-        return pessoaService.obterTodasPessoas();
+    @PostMapping("/cadastrarCarro")
+    public Carro cadastrarCarro(@RequestBody Carro carro) {
+        return carroService.cadastrarCarro(carro.getModelo(), carro.getFabricante(), carro.getAno(), carro.getPlaca(), carro.getCor());
     }
+    
+    
     
 
     
